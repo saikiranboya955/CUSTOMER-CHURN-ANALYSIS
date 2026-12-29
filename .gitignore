@@ -1,0 +1,45 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+secrets.*
+credentials.*
+db_config.*
+my.cnf
+*.cnf
+
+# Temporary and OS files
+*.tmp
+*.temp
+*.log
+*.bak
+~$*
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE settings
+.vscode/
+.idea/
+
+# Local model/runtime artifacts (regenerable)
+*.pkl
+*.joblib
+*.sqlite
+*.db
