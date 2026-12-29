@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Manjunath G L
+Copyright (c) 2026 SAI KIRAN BOYA
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+Note on Third-Party Dataset:
+This MIT License applies to the original code, SQL scripts, notebooks, Excel
+report generators, Power BI source assets, charts, and documentation authored
+by SAI KIRAN BOYA. It does not claim ownership of the third-party IBM Telco
+Customer Churn sample dataset in data/raw/telco_customer_churn.csv, which is
+governed by the Apache License 2.0 (see DATA_LICENSE.md).

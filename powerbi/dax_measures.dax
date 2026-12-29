@@ -1,0 +1,89 @@
+// ============================================================================
+// Telco Customer Churn Analysis — Original DAX Measures
+// Author  : SAI KIRAN BOYA (saikiranboya955)
+// License : MIT
+// Table   : telco_cleaned & churn_risk_predictions
+// ============================================================================
+
+// --- Executive KPI Measures ---
+Total Customers =
+DISTINCTCOUNT(telco_cleaned[customer_id])
+
+Churned Customers =
+CALCULATE(
+    DISTINCTCOUNT(telco_cleaned[customer_id]),
+    telco_cleaned[churn] = "Yes"
+)
+
+Retained Customers =
+[Total Customers] - [Churned Customers]
+
+Churn Rate =
+DIVIDE([Churned Customers], [Total Customers], 0)
+
+Retention Rate =
+1 - [Churn Rate]
+
+Monthly Revenue =
+SUM(telco_cleaned[monthly_charges])
+
+Monthly Revenue Lost =
+CALCULATE(
+    SUM(telco_cleaned[monthly_charges]),
+    telco_cleaned[churn] = "Yes"
+)
+
+Revenue Churn Rate =
+DIVIDE([Monthly Revenue Lost], [Monthly Revenue], 0)
+
+Avg Monthly Charge =
+AVERAGE(telco_cleaned[monthly_charges])
+
+Avg Tenure (Months) =
+AVERAGE(telco_cleaned[tenure_months])
+
+Avg Tenure Churned =
+CALCULATE(
+    AVERAGE(telco_cleaned[tenure_months]),
+    telco_cleaned[churn] = "Yes"
+)
+
+// --- Predictive Risk Measures (from churn_risk_predictions.csv) ---
+Active Customers Scored =
+CALCULATE(
+    DISTINCTCOUNT(churn_risk_predictions[customerID]),
+    churn_risk_predictions[Churn] = "No"
+)
+
+Active High-Risk Customers =
+CALCULATE(
+    DISTINCTCOUNT(churn_risk_predictions[customerID]),
+    churn_risk_predictions[Churn] = "No",
+    churn_risk_predictions[RiskTier] = "High Risk"
+)
+
+Active Medium-Risk Customers =
+CALCULATE(
+    DISTINCTCOUNT(churn_risk_predictions[customerID]),
+    churn_risk_predictions[Churn] = "No",
+    churn_risk_predictions[RiskTier] = "Medium Risk"
+)
+
+Expected Annual Revenue at Risk =
+CALCULATE(
+    SUM(churn_risk_predictions[EstimatedAnnualRevenueAtRisk]),
+    churn_risk_predictions[Churn] = "No"
+)
+
+Avg Predicted Churn Probability =
+CALCULATE(
+    AVERAGE(churn_risk_predictions[ChurnProbability]),
+    churn_risk_predictions[Churn] = "No"
+)
+
+// --- Dynamic Chart Subtitle ---
+KPI Summary Subtitle =
+"Total: " & FORMAT([Total Customers], "#,##0")
+    & "  |  Churned: " & FORMAT([Churned Customers], "#,##0")
+    & "  |  Churn Rate: " & FORMAT([Churn Rate], "0.0%")
+    & "  |  High-Risk Active: " & FORMAT([Active High-Risk Customers], "#,##0")

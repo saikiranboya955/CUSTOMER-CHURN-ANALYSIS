@@ -1,0 +1,73 @@
+{
+  "name": "Telco Churn Analytics Dark",
+  "dataColors": [
+    "#58A6FF",
+    "#F85149",
+    "#3FB950",
+    "#D29922",
+    "#BC8CFF",
+    "#39C5CF",
+    "#FF7B72",
+    "#79C0FF"
+  ],
+  "background": "#0D1117",
+  "foreground": "#E6EDF3",
+  "tableAccent": "#58A6FF",
+  "good": "#3FB950",
+  "neutral": "#D29922",
+  "bad": "#F85149",
+  "maximum": "#F85149",
+  "center": "#D29922",
+  "minimum": "#3FB950",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#E6EDF3"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#E6EDF3"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#8B949E"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "fontSize": 24,
+      "color": "#E6EDF3"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#161B22" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#30363D" } },
+            "radius": 6
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#0D1117" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}
